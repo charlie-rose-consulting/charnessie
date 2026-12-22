@@ -24,7 +24,7 @@ reads at the start of every session.
    - Bad: "Be careful with prices."
 3. Find where it goes:
    - Open `CLAUDE.md` in the current folder. If there is none, offer to run
-     `/charness:start-here` first, or create a minimal `CLAUDE.md` holding
+     `/charnessie:start-here` first, or create a minimal `CLAUDE.md` holding
      only a `## Learned rules` section.
    - If an existing rule covers the same thing, update that rule instead of
      adding a near-duplicate.

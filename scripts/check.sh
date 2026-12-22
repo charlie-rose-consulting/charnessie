@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Self-check for the Charness repository. Run from anywhere:
+# Self-check for the Charnessie repository. Run from anywhere:
 #   bash scripts/check.sh
 # Exits 0 when every check passes and 1 when any check fails.
 

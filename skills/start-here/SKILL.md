@@ -54,8 +54,8 @@ answer so the user knows the level of detail you want. If they say "skip" or
    they approve it.
 4. After writing, tell them:
    - The file is `CLAUDE.md` in this folder, and they can edit it by hand.
-   - Use `/charness:learn` when Claude gets something wrong, so the fix sticks.
-   - Use `/charness:handoff` at the end of a work session.
+   - Use `/charnessie:learn` when Claude gets something wrong, so the fix sticks.
+   - Use `/charnessie:handoff` at the end of a work session.
 
 ## Rules for this skill
 
