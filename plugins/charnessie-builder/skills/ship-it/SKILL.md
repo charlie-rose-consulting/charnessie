@@ -6,7 +6,7 @@ description: Publishes a website, script or small app safely. Confirms what goes
 # Ship it
 
 Put finished work online without surprises. Publishing waits for a clear yes,
-given after the user has seen the summary in step 4. "Ship it" starts this
+given after the user has seen the summary in step 5. "Ship it" starts this
 skill; it is not that yes.
 
 ## 1. Make sure it is ready
@@ -52,7 +52,31 @@ choose to publish with a known problem, but never with an exposed secret.
   changes). Add files by name, not all at once. Never force push, which can
   erase other work.
 
-## 4. Show the summary and ask
+## 4. Save the version that is live now
+
+Do this before you write the summary. It doesn't change the live site, so don't
+ask first.
+
+- **With git:** find the commit or release that is live now. That is the old
+  one, not the one you are about to publish. Compare it with the live site to be
+  sure. If you can't match it to a commit, save a copy as below.
+- **Without git:** copy the live files to a new folder outside the one that gets
+  published. Then compare the copy with the live files and confirm they match.
+- **First publish:** say that nothing is live yet. A placeholder page counts as
+  live, so save it.
+- **If you can't read or copy the live site:** try before you say so. Then tell
+  the user what you tried and that there is no way back to the old version. Ask
+  whether to go on without one, and wait for the answer before step 5.
+
+Show the result before you go on:
+
+```
+Live now: <what is live, or "nothing yet">
+Way back: <the commit or release, or the full path of the copy and "matches";
+          "none", and what you tried>
+```
+
+## 5. Show the summary and ask
 
 ```
 Publishing: <what is new, and the number of files>
@@ -61,14 +85,13 @@ Account: <account and project name>
 Who can see it: <everyone, or who>
 Private files: <"none found", and what you looked for>
 Known problems: <from check-it, or "none">
-Undo: <the exact way back, and what can't be undone>
+Undo: <how to go back, using the commit or copy from step 4, and what can't be
+      undone>
 Publish this now? (yes / no)
 ```
 
-- Before you ask, make sure the version that is live now can be brought back:
-  note its commit or release, or save a copy outside the folder that gets
-  published. Name it in the Undo line. For a first publish, undo means taking
-  it offline. Say that anything public may already have been copied.
+- The Undo line names the commit or copy from step 4. For a first publish, undo
+  means taking it offline. Say that anything public may already have been copied.
 - A vague answer is not a yes. One yes covers one publish of what you listed.
   If anything changes, show the summary again.
 - Buying anything, changing a plan, or changing DNS (the settings that point a
@@ -76,7 +99,7 @@ Publish this now? (yes / no)
   details. For these and any other risky step, use `/charnessie:safe-check` if
   it is installed. It doesn't need to repeat the question above.
 
-## 5. Publish and look
+## 6. Publish and look
 
 1. Publish with the project's own tool. If it fails, show the error in plain
    words and stop. Don't force it or try another route.
@@ -90,7 +113,7 @@ Publish this now? (yes / no)
 5. If you can't open the address, say it is published but not confirmed, and
    give the user the address and what to look for.
 
-## 6. Finish
+## 7. Finish
 
 Tell the user the live address, what you confirmed, what you didn't, and how to
 undo it. If `/charnessie:handoff` is installed, offer to save that there. If
