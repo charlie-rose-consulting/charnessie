@@ -37,7 +37,9 @@ approves.
 ## 3. Compare with "Done when"
 
 Go through every item in the plan's list. Mark each one passed, failed or not
-checked, with what you saw. Don't edit the list to make an item pass.
+checked, with what you saw. Don't edit the list to make an item pass. An item
+that can only be tested after publishing is "not checked: after publishing",
+not a failure, and doesn't stop the work from being ready to publish.
 
 ## 4. Look for the serious problems
 
@@ -67,8 +69,9 @@ Not asked for: <changes outside the request, or "none">
 ```
 
 - List a check as passed only if you ran it in this session, after the last
-  change. Anything else goes under "Not checked". Never leave that line out;
-  write "nothing" if it is truly empty.
+  change. Reading the code is not running it: put those items under "Not
+  checked" and add "looks right in the code". Anything else you didn't run goes
+  there too. Never leave that line out; write "nothing" if it is truly empty.
 - Put the most serious failure first. Leave out style opinions.
 - "No tests exist" goes under "Not checked". It is not a pass.
 

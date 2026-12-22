@@ -1,6 +1,6 @@
 ---
 name: plan-it
-description: Turns an idea for a website, script or small app into a one-page plan before any code is written, with what will be built, what is left out, small steps in order, and a "done when" list. Use when someone says "plan it", "plan this", "I have an idea for", "I want to build", "help me build a website" or "where do I start with this app", or asks for something new that will take more than a few small edits. Skip it for a quick fix.
+description: Turns an idea for a website, script or small app into a one-page plan before any code is written, with what will be built, what is left out, small steps in order, and a "done when" list. Use when someone says "plan it", "plan this", "I have an idea for", "I want to build", "help me build a website", "can you make a page for" or "where do I start with this app", or asks you to make any new website, page, form or app, even if they only say "make it" and never mention a plan. Use it before writing the first file. Skip it for a quick fix.
 ---
 
 # Plan it

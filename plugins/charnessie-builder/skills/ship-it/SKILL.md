@@ -11,7 +11,11 @@ skill; it is not that yes.
 
 ## 1. Make sure it is ready
 
-If `/charnessie-builder:check-it` hasn't run since the last change, run it now.
+Unless `/charnessie-builder:check-it` has already run in this session and
+nothing has changed since, call it now with the Skill tool, before you do
+anything else here. Don't ask whether to run it, and don't swap it for a quick
+look of your own. Then come back to this step with its result. If you can't run
+it, say so and ask whether to go on without it before you show any summary.
 If something failed, say what and recommend fixing it first. The user can
 choose to publish with a known problem, but never with an exposed secret.
 
@@ -36,7 +40,9 @@ choose to publish with a known problem, but never with an exposed secret.
 - Look for things that shouldn't be public: `.env` and key files, backups,
   database copies, customer lists, invoices, and working notes such as
   `PLAN.md`, `HANDOFF.md` and `CLAUDE.md`. Search the text files for
-  passwords and keys. Name the file, but never show the value.
+  passwords and keys with a search that lists file names only, and don't open
+  a file that looks like it holds secrets. Name the file, but never show the
+  value.
 - If you find any, say how to keep them out, such as the tool's list of files
   to skip. Make that change if the user agrees, then list the files again.
 - A secret stops the publish until it is out. If it is in git history or was
