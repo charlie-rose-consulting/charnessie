@@ -66,6 +66,9 @@ Date: <YYYY-MM-DD>
 ## Done when
 - [ ] <check anyone can do, with the result to expect>
 
+## Later
+- <publishing, if this will go online, or "Nothing">
+
 ## Assumptions and open questions
 - <item, or "None">
 ```
@@ -73,7 +76,11 @@ Date: <YYYY-MM-DD>
 - **Steps:** three to seven. Put the riskiest or least certain one early.
 - **Done when:** three to seven checks, each able to fail. Good: "Sending the
   form with no email shows a message and sends nothing." Bad: "The form works
-  well." Include one check for what happens when something goes wrong.
+  well." Include one check for what happens when something goes wrong. List
+  only what can be checked before anything is published.
+- **Later:** publishing is not one of the steps or "done when" checks. Put it
+  here as its own job, done with `/charnessie-builder:ship-it` once the work
+  passes its checks.
 
 ## Get a yes, then save
 
