@@ -10,5 +10,6 @@
   "homepage": "https://charlieroseconsulting.com/start",
   "repository": "https://github.com/charlie-rose-consulting/charnessie",
   "license": "MIT",
+  "icon": "./assets/icon-512.png",
   "keywords": ["starter", "claude-md", "safety", "hooks", "small-business"]
 }

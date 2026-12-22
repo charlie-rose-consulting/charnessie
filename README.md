@@ -1,4 +1,9 @@
-# Charnessie
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="Charnessie" width="420">
+  </picture>
+</h1>
 
 Charnessie is a free starter setup for Claude Code. I built it for small
 business owners and solo builders who want Claude Code to know their business,
@@ -139,3 +144,5 @@ controls. Details are at
 ## License
 
 MIT. Copyright 2026 Charlie Rose Consulting. See [LICENSE](LICENSE).
+
+The Charnessie name and logo belong to Charlie Rose Consulting and are not covered by the MIT license.
