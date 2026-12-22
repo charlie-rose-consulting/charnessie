@@ -45,6 +45,13 @@ command written in an unusual way, such as a file name stored in a variable
 or a list of files piped into a delete. It is a safety net and does not
 replace reading what Claude asks to do.
 
+## Your data
+
+Charness collects nothing and sends nothing to Charlie Rose Consulting. It has
+no usage tracking and no account. If data sharing is ever added, it will be
+off until you choose to turn it on. Claude Code itself is made by Anthropic
+and has its own privacy settings.
+
 ## Install
 
 You need Claude Code installed and signed in. On Windows you also need Git
