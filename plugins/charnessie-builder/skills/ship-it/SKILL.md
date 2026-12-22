@@ -1,0 +1,90 @@
+---
+name: ship-it
+description: Publishes a website, script or small app safely. Confirms what goes live, where and under which account, checks that no secret or private file is included, says how to undo it, waits for a clear yes, then opens the live address to confirm it works. Use when someone says "ship it", "publish this", "put it online", "make it live", "launch the site", "deploy" or "push my changes live".
+---
+
+# Ship it
+
+Put finished work online without surprises. Publishing waits for a clear yes,
+given after the user has seen the summary in step 4. "Ship it" starts this
+skill; it is not that yes.
+
+## 1. Make sure it is ready
+
+If `/charnessie-builder:check-it` hasn't run since the last change, run it now.
+If something failed, say what and recommend fixing it first. The user can
+choose to publish with a known problem, but never with an exposed secret.
+
+## 2. Work out how this project publishes
+
+1. Look at the README, project files and git settings for the tool it already
+   uses. Use that one. Don't switch tools or add a new one.
+2. Find out what triggers publishing. On many projects, sending changes to the
+   `main` branch (the primary copy) puts them live straight away, and sending
+   any branch can make a public preview. Either one waits for the yes.
+3. Find the live address, and which account and project the tool is signed in
+   to. If you can't tell, ask. Don't guess.
+4. If the project has never been published, suggest one simple option that
+   suits it, with any cost, and ask. The user creates the account.
+5. If the tool isn't signed in, stop and tell the user how to sign in
+   themselves. Don't ask for a password, key or code.
+
+## 3. Check exactly what will go out
+
+- List the files that will be published, from the folder or branch the tool
+  really uses. Include hidden files.
+- Look for things that shouldn't be public: `.env` and key files, backups,
+  database copies, customer lists, invoices, and working notes such as
+  `PLAN.md`, `HANDOFF.md` and `CLAUDE.md`. Search the text files for
+  passwords and keys. Name the file, but never show the value.
+- If you find any, say how to keep them out, such as the tool's list of files
+  to skip. Make that change if the user agrees, then list the files again.
+- A secret stops the publish until it is out. If it is in git history or was
+  ever online, the user must also replace it with the service that issued it.
+- If code is going to a site such as GitHub, say whether that copy is public.
+- If the project uses git, save the work on a branch (a separate copy of the
+  changes). Add files by name, not all at once. Never force push, which can
+  erase other work.
+
+## 4. Show the summary and ask
+
+```
+Publishing: <what is new, and the number of files>
+Where: <live address>
+Account: <account and project name>
+Who can see it: <everyone, or who>
+Private files: <"none found", and what you looked for>
+Known problems: <from check-it, or "none">
+Undo: <the exact way back, and what can't be undone>
+Publish this now? (yes / no)
+```
+
+- Write down the version that is live now, so there is something to go back
+  to. For a first publish, undo means taking it offline. Say that anything
+  public may already have been copied.
+- A vague answer is not a yes. One yes covers one publish of what you listed.
+  If anything changes, show the summary again.
+- Buying anything, changing a plan, or changing DNS (the settings that point a
+  web address at a site) needs its own question. The user enters any payment
+  details. For these and any other risky step, use `/charnessie:safe-check` if
+  it is installed. It doesn't need to repeat the question above.
+
+## 5. Publish and look
+
+1. Publish with the project's own tool. If it fails, show the error in plain
+   words and stop. Don't force it or try another route.
+2. Open the live address. "Published successfully" from the tool is not proof.
+   Confirm that the new change shows, the main pages and links work, and the
+   private files you left out don't open. Ask before sending a live test form.
+3. If the old version still shows, wait a minute and reload before you decide.
+4. If the live site is broken, say so first. Offer the undo and do it once they
+   say yes. An older version may not skip the private files, so check what it
+   will send first, and look at the live address again afterwards.
+5. If you can't open the address, say it is published but not confirmed, and
+   give the user the address and what to look for.
+
+## 6. Finish
+
+Tell the user the live address, what you confirmed, what you didn't, and how to
+undo it. If `/charnessie:handoff` is installed, offer to save that there. If
+something went wrong that a rule would prevent, offer `/charnessie:learn`.
