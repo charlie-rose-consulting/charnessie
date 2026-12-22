@@ -65,9 +65,10 @@ Undo: <the exact way back, and what can't be undone>
 Publish this now? (yes / no)
 ```
 
-- Write down the version that is live now, so there is something to go back
-  to. For a first publish, undo means taking it offline. Say that anything
-  public may already have been copied.
+- Before you ask, make sure the version that is live now can be brought back:
+  note its commit or release, or save a copy outside the folder that gets
+  published. Name it in the Undo line. For a first publish, undo means taking
+  it offline. Say that anything public may already have been copied.
 - A vague answer is not a yes. One yes covers one publish of what you listed.
   If anything changes, show the summary again.
 - Buying anything, changing a plan, or changing DNS (the settings that point a
