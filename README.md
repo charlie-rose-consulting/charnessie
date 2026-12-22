@@ -20,7 +20,7 @@ Five skills and one safety hook.
 
 | Skill | Run it as | What it does |
 |---|---|---|
-| Start here | `/charnessie:start-here` | Asks you seven short questions about you, your business, your tone and your rules, then writes a `CLAUDE.md` in your project folder. Claude Code reads that file at the start of every session. |
+| Start here | `/charnessie:start-here` | Helps you pick or make a folder, asks you seven short questions about you, your business, your tone and your rules, then writes a `CLAUDE.md` in your project folder. Claude Code reads that file at the start of every session. |
 | Handoff | `/charnessie:handoff` | At the end of a session, saves a short `HANDOFF.md` with what got done, what is open, and the next steps. Next time, say "pick up where we left off". |
 | Learn | `/charnessie:learn` | When Claude gets something wrong, this turns your correction into a dated rule in `CLAUDE.md` so the fix carries over to later sessions. |
 | Plain English | `/charnessie:plain-english` | Rewrites text to drop the usual AI giveaways: buzzwords, filler openers, forced contrasts, slogan endings. |
@@ -62,7 +62,8 @@ and has its own privacy settings.
 You need Claude Code installed and signed in. On Windows you also need Git
 for Windows; see the note below before you start.
 
-1. Open Claude Code in the folder you want to work in.
+1. Open Claude Code in the folder you want to work in. If you don't have one
+   yet, start anywhere; the setup in step 3 offers to make one for you.
 2. Add the marketplace, then install the plugin:
 
    ```
@@ -73,8 +74,12 @@ for Windows; see the note below before you start.
 3. Restart Claude Code (or run `/reload-plugins`), then run
    `/charnessie:start-here` and answer the questions.
 
-When it finishes you'll have a `CLAUDE.md` in that folder. Open it and edit
-anything that isn't right. It's a plain text file.
+When it finishes you'll have a `CLAUDE.md` in the folder you chose. Open it
+and edit anything that isn't right. It's a plain text file.
+
+Your answers apply only in that folder, so open Claude Code there when you
+want to use them. If the setup made a new folder for you, start a new session
+in it. The skills and the guard work in every folder.
 
 ### If you installed it as Charness
 
