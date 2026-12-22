@@ -1,7 +1,7 @@
 {
   "name": "charness",
   "displayName": "Charness",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A starter harness for Claude Code: a setup interview that writes your CLAUDE.md, session handoffs, learned rules, plain-English rewriting, a pre-flight check for risky actions, and a guard hook that blocks secret-file reads and destructive commands.",
   "author": {
     "name": "Charlie Rose Consulting",

@@ -1,9 +1,9 @@
 {
-  "description": "Charness guard: blocks reads of secret files and clearly destructive shell commands",
+  "description": "Charness guard: blocks reads of secret files and clearly destructive Bash and PowerShell commands. On Windows it needs Git for Windows.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Read|Edit|MultiEdit|Write|Grep",
+        "matcher": "Bash|PowerShell|Read|Edit|MultiEdit|Write|Grep",
         "hooks": [
           {
             "type": "command",

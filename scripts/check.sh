@@ -66,13 +66,15 @@ for script in hooks/*.sh; do
     fail "$script is not executable (run: chmod +x $script)"
   elif ! bash -n "$script"; then
     fail "$script has a bash syntax error"
+  elif LC_ALL=C grep -q "$(printf '\r')" "$script"; then
+    fail "$script has Windows line endings, which bash cannot run"
   else
     pass "$script is executable"
   fi
 done
 
-# Files to scan: everything except .git.
-files="$(find . -type f -not -path './.git/*' | sort)"
+# Files to scan: everything except .git (a folder, or a file in a worktree).
+files="$(find . -type f -not -path './.git/*' -not -path './.git' | sort)"
 
 # 4. No platform branding. The patterns are split so this file does not
 #    match itself.

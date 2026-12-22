@@ -35,13 +35,20 @@ blocks two things:
   formatting or overwriting a disk; and a few others listed at the top of
   `hooks/guard.sh`.
 
+On Windows it applies the same rules to Windows paths such as
+`C:\Users\you\.ssh` and to PowerShell commands such as `Get-Content`,
+`Remove-Item -Recurse` and `Format-Volume`.
+
 The guard is narrow on purpose. It catches the worst cases and leaves
-everything else to Claude Code's normal permission prompts. It is a safety
-net and does not replace reading what Claude asks to do.
+everything else to Claude Code's normal permission prompts. It can miss a
+command written in an unusual way, such as a file name stored in a variable
+or a list of files piped into a delete. It is a safety net and does not
+replace reading what Claude asks to do.
 
 ## Install
 
-You need Claude Code installed and signed in.
+You need Claude Code installed and signed in. On Windows you also need Git
+for Windows; see the note below before you start.
 
 1. Open Claude Code in the folder you want to work in.
 2. Add the marketplace, then install the plugin:
@@ -56,6 +63,23 @@ You need Claude Code installed and signed in.
 
 When it finishes you'll have a `CLAUDE.md` in that folder. Open it and edit
 anything that isn't right. It's a plain text file.
+
+### On Windows
+
+Install [Git for Windows](https://git-scm.com/downloads/win) first, with its
+default options, then start a new Claude Code session. The guard is a Bash
+script, and Git for Windows includes the Bash program that runs it.
+
+Without it, a current version of Claude Code can't run the guard, so it
+refuses to read, edit or run anything while Charness is installed. The error
+says "Git Bash wasn't found". Install Git for Windows and start a new session
+to fix it. If you already have Git and still see the error, set
+`CLAUDE_CODE_GIT_BASH_PATH` to the location of `bash.exe`, as described in the
+[Claude Code setup guide](https://code.claude.com/docs/en/setup).
+
+The Windows rules are tested with sample Windows commands on a Mac. They have
+not yet been tested on a Windows computer. If something is blocked that
+shouldn't be, or gets through when it shouldn't, please open an issue.
 
 ## Remove it
 
@@ -78,8 +102,10 @@ The repository includes two scripts you can run from its folder:
 - `bash tests/test-guard.sh` sends sample tool calls to the guard and checks
   that it blocks and allows the right ones.
 
+On Windows, run them in Git Bash.
+
 The guard uses `jq` or `python3` to read Claude Code's input if either is
-installed, and falls back to plain text matching if neither is.
+installed and working, and falls back to plain text matching if neither is.
 
 ## Questions and team setups
 
