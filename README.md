@@ -145,4 +145,4 @@ controls. Details are at
 
 MIT. Copyright 2026 Charlie Rose Consulting. See [LICENSE](LICENSE).
 
-The Charnessie name and logo belong to Charlie Rose Consulting and are not covered by the MIT license.
+The Charnessie name and logo belong to Charlie Rose and are not covered by the MIT license.
