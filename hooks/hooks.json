@@ -1,5 +1,5 @@
 {
-  "description": "Charness guard: blocks reads of secret files and clearly destructive Bash and PowerShell commands. On Windows it needs Git for Windows.",
+  "description": "Charnessie guard: blocks reads of secret files and clearly destructive Bash and PowerShell commands. On Windows it needs Git for Windows.",
   "hooks": {
     "PreToolUse": [
       {

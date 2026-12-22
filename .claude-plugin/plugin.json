@@ -1,14 +1,14 @@
 {
-  "name": "charness",
-  "displayName": "Charness",
-  "version": "0.2.0",
+  "name": "charnessie",
+  "displayName": "Charnessie",
+  "version": "0.3.0",
   "description": "A starter harness for Claude Code: a setup interview that writes your CLAUDE.md, session handoffs, learned rules, plain-English rewriting, a pre-flight check for risky actions, and a guard hook that blocks secret-file reads and destructive commands.",
   "author": {
     "name": "Charlie Rose Consulting",
     "url": "https://charlieroseconsulting.com"
   },
   "homepage": "https://charlieroseconsulting.com/start",
-  "repository": "https://github.com/charlie-rose-consulting/charness",
+  "repository": "https://github.com/charlie-rose-consulting/charnessie",
   "license": "MIT",
   "keywords": ["starter", "claude-md", "safety", "hooks", "small-business"]
 }

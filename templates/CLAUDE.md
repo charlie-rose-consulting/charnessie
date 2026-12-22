@@ -46,9 +46,9 @@ Keep it short and current. Edit it by hand whenever something changes.
 
 - At the start of a session, read `HANDOFF.md` if it exists and tell me where
   we left off.
-- At the end of a session, offer to run `/charness:handoff`.
-- When I correct you, offer to save the correction with `/charness:learn`.
+- At the end of a session, offer to run `/charnessie:handoff`.
+- When I correct you, offer to save the correction with `/charnessie:learn`.
 
 ## Learned rules
 
-<!-- /charness:learn adds dated rules here. -->
+<!-- /charnessie:learn adds dated rules here. -->

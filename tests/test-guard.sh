@@ -35,7 +35,7 @@ json_string() {
 run_case() {
   parser="$1"; expect="$2"; tool="$3"; field="$4"; value="$5"
   payload="{\"session_id\":\"test\",\"cwd\":$(json_string "$scratch"),\"hook_event_name\":\"PreToolUse\",\"tool_name\":\"$tool\",\"tool_input\":{\"$field\":$(json_string "$value")}}"
-  printf '%s' "$payload" | OS="$test_os" PATH="$test_path" CHARNESS_JSON_PARSER="$parser" bash "$guard" >/dev/null 2>&1
+  printf '%s' "$payload" | OS="$test_os" PATH="$test_path" CHARNESSIE_JSON_PARSER="$parser" bash "$guard" >/dev/null 2>&1
   code=$?
   case "$expect" in
     block) want=2 ;;

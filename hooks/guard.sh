@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Charness guard: a PreToolUse hook for Claude Code.
+# Charnessie guard: a PreToolUse hook for Claude Code.
 #
 # Claude Code runs this script before each Bash, PowerShell, Read, Edit,
 # MultiEdit, Write and Grep tool call and sends the call as JSON on stdin. The
@@ -32,7 +32,7 @@
 # Any other code counts as a failed hook, so this script never uses one.
 #
 # JSON parsing uses jq, then python3, then a plain-text fallback: the first
-# one that can actually read the input. Set CHARNESS_JSON_PARSER=jq|python|raw
+# one that can actually read the input. Set CHARNESSIE_JSON_PARSER=jq|python|raw
 # to force one (the tests do). Works with the bash 3.2 that ships with macOS.
 
 set -u
@@ -91,7 +91,7 @@ if isinstance(value, str):
 }
 
 block() {
-  printf 'Blocked by the Charness guard: %s\n' "$1" >&2
+  printf 'Blocked by the Charnessie guard: %s\n' "$1" >&2
   printf 'If this is really what you want, run it yourself in a terminal.\n' >&2
   exit 2
 }
@@ -841,9 +841,9 @@ check_powershell_command() {
 # Use the first parser that can read the tool name. Being on PATH is not
 # enough: Windows ships a python3 that only points to the Microsoft Store.
 tool_name=""
-case "${CHARNESS_JSON_PARSER:-auto}" in
+case "${CHARNESSIE_JSON_PARSER:-auto}" in
   auto) candidates="jq python raw" ;;
-  *) candidates="$CHARNESS_JSON_PARSER" ;;
+  *) candidates="$CHARNESSIE_JSON_PARSER" ;;
 esac
 for parser in $candidates; do
   tool_name="$(get_field top tool_name)"

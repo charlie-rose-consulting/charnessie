@@ -1,14 +1,17 @@
 {
-  "name": "charness",
-  "description": "Charness, a free starter harness for Claude Code from Charlie Rose Consulting",
+  "name": "charnessie",
+  "description": "Charnessie, a free starter harness for Claude Code from Charlie Rose Consulting",
   "owner": {
     "name": "Charlie Rose Consulting"
   },
   "plugins": [
     {
-      "name": "charness",
+      "name": "charnessie",
       "source": "./",
       "description": "Setup interview, session handoffs, learned rules, plain-English rewriting, a pre-flight safety check, and a guard hook for secrets and destructive commands"
     }
-  ]
+  ],
+  "renames": {
+    "charness": "charnessie"
+  }
 }

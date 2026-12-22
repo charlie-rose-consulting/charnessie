@@ -1,6 +1,6 @@
-# Charness
+# Charnessie
 
-Charness is a free starter setup for Claude Code. I built it for small
+Charnessie is a free starter setup for Claude Code. I built it for small
 business owners and solo builders who want Claude Code to know their business,
 remember corrections, and stay away from the riskiest mistakes. Installing it
 takes a few minutes.
@@ -15,11 +15,11 @@ Five skills and one safety hook.
 
 | Skill | Run it as | What it does |
 |---|---|---|
-| Start here | `/charness:start-here` | Asks you seven short questions about you, your business, your tone and your rules, then writes a `CLAUDE.md` in your project folder. Claude Code reads that file at the start of every session. |
-| Handoff | `/charness:handoff` | At the end of a session, saves a short `HANDOFF.md` with what got done, what is open, and the next steps. Next time, say "pick up where we left off". |
-| Learn | `/charness:learn` | When Claude gets something wrong, this turns your correction into a dated rule in `CLAUDE.md` so the fix carries over to later sessions. |
-| Plain English | `/charness:plain-english` | Rewrites text to drop the usual AI giveaways: buzzwords, filler openers, forced contrasts, slogan endings. |
-| Safe check | `/charness:safe-check` | Before anything that deletes, sends, publishes, deploys or spends, lists exactly what it will touch and whether it can be undone, then waits for your yes. |
+| Start here | `/charnessie:start-here` | Asks you seven short questions about you, your business, your tone and your rules, then writes a `CLAUDE.md` in your project folder. Claude Code reads that file at the start of every session. |
+| Handoff | `/charnessie:handoff` | At the end of a session, saves a short `HANDOFF.md` with what got done, what is open, and the next steps. Next time, say "pick up where we left off". |
+| Learn | `/charnessie:learn` | When Claude gets something wrong, this turns your correction into a dated rule in `CLAUDE.md` so the fix carries over to later sessions. |
+| Plain English | `/charnessie:plain-english` | Rewrites text to drop the usual AI giveaways: buzzwords, filler openers, forced contrasts, slogan endings. |
+| Safe check | `/charnessie:safe-check` | Before anything that deletes, sends, publishes, deploys or spends, lists exactly what it will touch and whether it can be undone, then waits for your yes. |
 
 You don't always need to type the command. Claude also picks a skill up from
 plain requests such as "set me up", "wrap up for today", "remember this",
@@ -47,7 +47,7 @@ replace reading what Claude asks to do.
 
 ## Your data
 
-Charness collects nothing and sends nothing to Charlie Rose Consulting. It has
+Charnessie collects nothing and sends nothing to Charlie Rose Consulting. It has
 no usage tracking and no account. If data sharing is ever added, it will be
 off until you choose to turn it on. Claude Code itself is made by Anthropic
 and has its own privacy settings.
@@ -61,15 +61,28 @@ for Windows; see the note below before you start.
 2. Add the marketplace, then install the plugin:
 
    ```
-   /plugin marketplace add charlie-rose-consulting/charness
-   /plugin install charness@charness
+   /plugin marketplace add charlie-rose-consulting/charnessie
+   /plugin install charnessie@charnessie
    ```
 
 3. Restart Claude Code (or run `/reload-plugins`), then run
-   `/charness:start-here` and answer the questions.
+   `/charnessie:start-here` and answer the questions.
 
 When it finishes you'll have a `CLAUDE.md` in that folder. Open it and edit
 anything that isn't right. It's a plain text file.
+
+### If you installed it as Charness
+
+This plugin was called Charness before version 0.3.0. Uninstall the old one
+first, then follow the install steps above. This command removes the old
+marketplace and uninstalls the plugin that came from it:
+
+```
+/plugin marketplace remove charness
+```
+
+Files already in your folders stay where they are. If your `CLAUDE.md`
+mentions `/charness:` commands, change them to `/charnessie:`.
 
 ### On Windows
 
@@ -78,7 +91,7 @@ default options, then start a new Claude Code session. The guard is a Bash
 script, and Git for Windows includes the Bash program that runs it.
 
 Without it, a current version of Claude Code can't run the guard, so it
-refuses to read, edit or run anything while Charness is installed. The error
+refuses to read, edit or run anything while Charnessie is installed. The error
 says "Git Bash wasn't found". Install Git for Windows and start a new session
 to fix it. If you already have Git and still see the error, set
 `CLAUDE_CODE_GIT_BASH_PATH` to the location of `bash.exe`, as described in the
@@ -91,8 +104,8 @@ shouldn't be, or gets through when it shouldn't, please open an issue.
 ## Remove it
 
 ```
-/plugin uninstall charness@charness
-/plugin marketplace remove charness
+/plugin uninstall charnessie@charnessie
+/plugin marketplace remove charnessie
 ```
 
 Uninstalling removes the skills and the guard hook. Files the skills wrote
