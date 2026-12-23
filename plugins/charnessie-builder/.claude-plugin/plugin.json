@@ -1,0 +1,14 @@
+{
+  "name": "charnessie-builder",
+  "displayName": "Charnessie for builders",
+  "version": "0.1.0",
+  "description": "An optional add-on to Charnessie for people building websites, scripts and small apps: plan the work on one page, check it before calling it done, and publish it safely.",
+  "author": {
+    "name": "Charlie Rose Consulting",
+    "url": "https://charlieroseconsulting.com"
+  },
+  "homepage": "https://charlieroseconsulting.com/start",
+  "repository": "https://github.com/charlie-rose-consulting/charnessie",
+  "license": "MIT",
+  "keywords": ["planning", "checks", "publishing", "websites", "small-business"]
+}

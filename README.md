@@ -122,6 +122,36 @@ Uninstalling removes the skills and the guard hook. Files the skills wrote
 in your folders (`CLAUDE.md`, `HANDOFF.md`) stay where they are; delete them
 yourself if you don't want them.
 
+## Optional: Charnessie for builders
+
+Skip this unless you use Claude Code to build websites, scripts or small apps.
+Charnessie is complete without it.
+
+This is a separate add-on with three more skills:
+
+| Skill | Run it as | What it does |
+|---|---|---|
+| Plan it | `/charnessie-builder:plan-it` | Asks a few questions, then writes a one-page `PLAN.md` before any code: what to build, what to leave out, the steps, and how you'll know it's done. |
+| Check it | `/charnessie-builder:check-it` | Looks at what changed, runs the checks that exist, and tells you what passed, what failed and what wasn't checked. |
+| Ship it | `/charnessie-builder:ship-it` | Shows what will go live, where, and how to undo it. Publishes after your yes, then opens the live address to confirm it works. |
+
+Once you have added the marketplace from the install steps above, run:
+
+```
+/plugin install charnessie-builder@charnessie
+```
+
+Then restart Claude Code or run `/reload-plugins`. The add-on has no hook and
+collects nothing. It works without the main plugin, but the guard hook comes
+only with the main one, so I suggest using both. To remove just the add-on, run
+`/plugin uninstall charnessie-builder@charnessie`.
+
+This is an early version (0.1.0). It was tested in live Claude Code sessions on
+a Mac, on small text-only practice sites. It has not been tested on Windows, in
+the Claude desktop app, with a real web host, or on a site with images or many
+files. Before you say yes to publishing, check that the Undo line names a saved
+copy or an earlier version.
+
 ## Check it yourself
 
 The repository includes two scripts you can run from its folder:

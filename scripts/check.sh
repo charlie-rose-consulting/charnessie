@@ -24,7 +24,9 @@ parse_json() {
 }
 
 # 1. JSON files parse.
-for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json; do
+addon="plugins/charnessie-builder"
+for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json \
+  "$addon/.claude-plugin/plugin.json"; do
   if [ ! -f "$f" ]; then
     fail "$f is missing"
   elif parse_json "$f"; then
@@ -37,9 +39,13 @@ done
 # 2. Every skill has name and description frontmatter, and the name matches
 #    its folder.
 skill_count=0
-for skill in skills/*/SKILL.md; do
+addon_skill_count=0
+for skill in skills/*/SKILL.md "$addon"/skills/*/SKILL.md; do
   [ -f "$skill" ] || continue
-  skill_count=$((skill_count + 1))
+  case "$skill" in
+    "$addon"/*) addon_skill_count=$((addon_skill_count + 1)) ;;
+    *) skill_count=$((skill_count + 1)) ;;
+  esac
   dir="$(basename "$(dirname "$skill")")"
   # Frontmatter is the block between the first two "---" lines.
   front="$(awk 'NR==1 && $0!="---" {exit} NR>1 && $0=="---" {exit} NR>1 {print}' "$skill")"
@@ -57,6 +63,32 @@ for skill in skills/*/SKILL.md; do
 done
 if [ "$skill_count" -eq 0 ]; then
   fail "no skills found under skills/"
+fi
+if [ "$addon_skill_count" -eq 0 ]; then
+  fail "no skills found under $addon/skills/"
+fi
+
+# 2b. The builder add-on is listed in the marketplace under its own name, and
+#     holds only its manifest, its license and skills. It has no hooks,
+#     scripts or dependencies.
+if grep -q "\"source\": \"./$addon\"" .claude-plugin/marketplace.json &&
+  grep -q '"name": "charnessie-builder"' .claude-plugin/marketplace.json &&
+  grep -q '"name": "charnessie-builder"' "$addon/.claude-plugin/plugin.json"; then
+  pass "$addon is listed in the marketplace"
+else
+  fail "$addon and its marketplace entry do not match"
+fi
+addon_extra="$(find "$addon" ! -type d \
+  ! -path "$addon/.claude-plugin/plugin.json" \
+  ! -path "$addon/LICENSE" \
+  ! -path "$addon/skills/*/SKILL.md")"
+if [ -n "$addon_extra" ]; then
+  fail "unexpected files in $addon:"
+  printf '%s\n' "$addon_extra"
+elif grep -q -E '"(hooks|mcpServers|lspServers|commands|agents|dependencies|experimental)"' "$addon/.claude-plugin/plugin.json"; then
+  fail "$addon/.claude-plugin/plugin.json declares more than skills"
+else
+  pass "$addon holds only skills"
 fi
 
 # 3. Hook scripts are executable and pass a bash syntax check.

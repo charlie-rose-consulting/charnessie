@@ -9,6 +9,11 @@
       "name": "charnessie",
       "source": "./",
       "description": "Setup interview, session handoffs, learned rules, plain-English rewriting, a pre-flight safety check, and a guard hook for secrets and destructive commands"
+    },
+    {
+      "name": "charnessie-builder",
+      "source": "./plugins/charnessie-builder",
+      "description": "Optional add-on for people building websites, scripts and small apps: plan it on one page, check it before calling it done, and publish it safely"
     }
   ],
   "renames": {
