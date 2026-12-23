@@ -146,6 +146,12 @@ collects nothing. It works without the main plugin, but the guard hook comes
 only with the main one, so I suggest using both. To remove just the add-on, run
 `/plugin uninstall charnessie-builder@charnessie`.
 
+This is an early version (0.1.0). It was tested in live Claude Code sessions on
+a Mac, on small text-only practice sites. It has not been tested on Windows, in
+the Claude desktop app, with a real web host, or on a site with images or many
+files. Before you say yes to publishing, check that the Undo line names a saved
+copy or an earlier version.
+
 ## Check it yourself
 
 The repository includes two scripts you can run from its folder:
