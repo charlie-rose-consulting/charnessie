@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-Charnessie is a free starter setup for Claude Code. I built it for small
+Charnessie™ is a free starter setup for Claude Code. I built it for small
 business owners and solo builders who want Claude Code to know their business,
 remember corrections, and stay away from the riskiest mistakes. Installing it
 takes a few minutes.
@@ -175,6 +175,12 @@ charlie@charlieroseconsulting.com.
 I also set up teams on a managed platform with shared context and access
 controls. Details are at
 [charlieroseconsulting.com/start](https://charlieroseconsulting.com/start).
+
+## Not an Anthropic product
+
+Charnessie is an independent project. It is not made, endorsed or sponsored by
+Anthropic. Claude and Claude Code are Anthropic's names, used here only to say
+what Charnessie works with.
 
 ## License
 
